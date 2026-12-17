@@ -23,8 +23,3 @@ README.md
 # au chezmoi init.
 .config/zed
 {{ end }}
-
-{{- if .isContainer }}
-.config/foo
-.config/goo/config
-{{- end }}

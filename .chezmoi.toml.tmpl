@@ -3,11 +3,6 @@
   {{- $git_email = promptStringOnce . "git_email" "What is your git email address" -}}
 {{- end -}}
 
-{{- $osid := .chezmoi.os -}}
-{{- if hasKey .chezmoi.osRelease "id" -}}
-{{-   $osid = printf "%s-%s" .chezmoi.os .chezmoi.osRelease.id -}}
-{{- end -}}
-
 ## isContainer detection
 {{ $isContainer := false }}
 
@@ -23,7 +18,6 @@
 {{- end -}}
 
 [data]
-  osid = {{ $osid | quote }}
   isContainer = {{ if $isContainer }}true{{ else }}false{{ end }}
 
 [data.git]
