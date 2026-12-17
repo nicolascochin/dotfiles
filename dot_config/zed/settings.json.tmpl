@@ -35,7 +35,8 @@
     "light": "One Light",
     "dark": "Dracula",
   },
-{{- if and (hasKey .chezmoi.osRelease "variantID") (eq .chezmoi.osRelease.variantID "silverblue") }}
+{{- /* Chemin absolu : lookPath trouverait le wrapper ~/.local/bin/podman, présent partout (Mac compris). */}}
+{{- if stat "/usr/bin/podman" }}
   "use_podman": true,
 {{- end }}
   "code_lens": "on",
