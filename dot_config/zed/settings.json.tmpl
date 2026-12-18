@@ -35,6 +35,14 @@
     "light": "One Light",
     "dark": "Dracula",
   },
+  // Installées au démarrage de Zed si absentes ; ajouter ici toute nouvelle
+  // extension pour qu'elle suive sur les autres machines.
+  "auto_install_extensions": {
+    "dracula": true,
+    "emmet": true,
+    "html": true,
+    "ruby": true,
+  },
 {{- /* Chemin absolu : lookPath trouverait le wrapper ~/.local/bin/podman, présent partout (Mac compris). */}}
 {{- if stat "/usr/bin/podman" }}
   "use_podman": true,
