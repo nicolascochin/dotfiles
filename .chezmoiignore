@@ -16,7 +16,10 @@ README.md
 .local/bin/sync-workspace
 {{ end }}
 
-{{- if .isContainer }}
-.config/foo
-.config/goo/config
-{{- end }}
+{{ if or .isContainer (stat "/run/.containerenv") (stat "/.dockerenv") }}
+# Zed tourne sur l'hôte, qui transmet ses réglages au devcontainer : une copie
+# dans le conteneur passerait en priorité, et dans une distrobox ($HOME partagé)
+# elle écraserait celle de l'hôte. Test à l'exécution, .isContainer étant figé
+# au chezmoi init.
+.config/zed
+{{ end }}
